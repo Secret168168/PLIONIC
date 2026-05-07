@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <title>POLICE IONIC</title>
+  
+  <link rel="icon" href="assets/images/MS.png" type="image/png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- corner deco -->
+  <div class="corner tl"></div>
+  <div class="corner tr"></div>
+  <div class="corner bl"></div>
+  <div class="corner br"></div>
+
+  <!-- ── INTRO ── -->
+  <div class="intro" id="intro">
+    <div class="logo-wrap">
+      <img class="logo" src="assets/images/MS.png" alt="Police Ionic"
+           onerror="this.style.visibility='hidden'">
+    </div>
+    <h1>POLICE IONIC</h1>
+    <p class="sub">Department of Law &amp; Order</p>
+    <button class="start-btn" id="enterBtn"><span>ENTER</span></button>
+  </div>
+
+  <!-- status bar -->
+  <div class="status" id="status">
+    <div class="dot"></div>
+    <span>SYSTEM ONLINE</span>
+    <span style="opacity:.3">|</span>
+    <span id="clk"></span>
+  </div>
+
+  <script>
+    /* clock */
+    function tick() {
+      document.getElementById('clk').textContent =
+        new Date().toLocaleTimeString('th-TH', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+    }
+    tick(); setInterval(tick, 1000);
+
+    /* enter */
+    document.getElementById('enterBtn').addEventListener('click', function () {
+      var intro  = document.getElementById('intro');
+      var status = document.getElementById('status');
+      intro.classList.add('out');
+      status.style.transition = 'opacity .4s';
+      status.style.opacity = '0';
+      setTimeout(function () {
+        window.location.href = 'pages/about.html';
+      }, 520);
+    });
+  </script>
+</body>
+</html>
